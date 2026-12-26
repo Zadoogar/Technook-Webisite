@@ -39,6 +39,7 @@
 .app-ova         { --accent:#E0748A; --accent-tx:#F4AEBB; --accent-deep:#B84A62; --accent-deeper:#8A3446; }
 .app-familyguard { --accent:#2FB5C4; --accent-tx:#8FE3EC; --accent-deep:#127F8C; --accent-deeper:#0B5A66; }
 .app-gymtrackr   { --accent:#8DB534; --accent-tx:#C7E28A; --accent-deep:#5E7A2A; --accent-deeper:#47601F; }
+.app-homehub     { --accent:#7C2FE0; --accent-tx:#C9A6FF; --accent-deep:#6822D4; --accent-deeper:#4A169C; }
 .app-dawnpath    { --accent:#6366F1; --accent-tx:#A5B4FC; --accent-deep:#4F46E5; --accent-deeper:#3730A3; }
 
 * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

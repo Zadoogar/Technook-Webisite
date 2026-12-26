@@ -23,7 +23,7 @@ LANGS = [
 ]
 RTL = {'ar'}
 PAGES = [
-    '/', '/onelist/', '/ova/', '/dawnpath/', '/gymtrackr/', '/guides/',
+    '/', '/onelist/', '/ova/', '/dawnpath/', '/gymtrackr/', '/homehub/', '/guides/',
     '/guides/best-shared-shopping-list-apps/',
     '/guides/period-tracker-apps-with-partner-sharing/',
     '/guides/best-debt-payoff-tracker-apps/',

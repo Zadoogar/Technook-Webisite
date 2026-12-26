@@ -72,6 +72,7 @@
           <thead><tr><th>Permission</th><th>Why it is there</th></tr></thead>
           <tbody>
             <tr><td class="p">POST_NOTIFICATIONS</td><td>Rest timers and a weekly summary. All generated on the device.</td></tr>
+            <tr><td class="p">SCHEDULE_EXACT_ALARM</td><td>So the rest alert arrives when rest ends and not minutes later. Off until you allow it.</td></tr>
             <tr><td class="p">VIBRATE</td><td>Haptic feedback when a set is logged and when a rest timer ends.</td></tr>
             <tr><td class="p">WAKE_LOCK<br/>FOREGROUND_SERVICE<br/>RECEIVE_BOOT_COMPLETED</td><td>Added by Android's WorkManager library so the weekly summary survives a reboot.</td></tr>
             <tr><td class="p">ACCESS_NETWORK_STATE</td><td>Declared by a bundled Google library. It reports whether a connection exists. Without <code>INTERNET</code> the app cannot use one.</td></tr>

@@ -13,6 +13,7 @@ This site is also available in Hindi (https://technook.in/hi/), Spanish (/es/), 
 ## Coming soon
 
 - [GymTrackr: Workout Log](https://technook.in/gymtrackr/): An offline gym log. Logs sets, reps, supersets, timed holds and cardio with a rest timer; four ready programs or your own routines; muscle map, personal records, estimated 1RM and effort (RIR/RPE). 850+ exercises. Optional read-only Health Connect. Backup to a file and CSV import from Strong, Hevy and FitNotes. No account, no ads, no internet permission. Not a medical device. Android 12+. English, Hindi, Spanish, Portuguese, Arabic, French and German. In review on Google Play.
+- [HomeHub: Family Organizer](https://technook.in/homehub/): A shared family planner. Calendar, birthdays, tasks, shopping list, expenses and budget, meal plan, medicines, diet notes, school work, vehicles and home maintenance. Children under 13 get their own view without an account; a parent connects the phone with a one-time code. No ads, no purchases, no location. Not a medical device. Android 8+. English, Hindi, Spanish, Portuguese, Arabic, French and German. Coming to Google Play.
 
 ## Comparison guides
 

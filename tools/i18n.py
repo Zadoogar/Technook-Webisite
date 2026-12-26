@@ -23,7 +23,7 @@ LANGS = [
 ]
 RTL = {'ar'}
 PAGES = [
-    '/', '/onelist/', '/ova/', '/dawnpath/', '/guides/',
+    '/', '/onelist/', '/ova/', '/dawnpath/', '/gymtrackr/', '/guides/',
     '/guides/best-shared-shopping-list-apps/',
     '/guides/period-tracker-apps-with-partner-sharing/',
     '/guides/best-debt-payoff-tracker-apps/',
@@ -72,7 +72,7 @@ def wire(lang, page, langs):
 
     s = MENU.sub('', s)
     if folder:  # point links to other translated pages at this language's copy
-        s = re.sub(r'href="(/[^"#]*)', lambda m: f'href="/{folder}{m[1]}"' if m[1] in PAGES else m[0], s)
+        s = re.sub(r'href="(/[^"#]*)', lambda m: f'href="/{folder}{m[1]}' if m[1] in PAGES else m[0], s)
     nav = s.index('<ul class="nav-links">')
     end = s.index('</ul>', nav) + len('</ul>')
     s = s[:end] + menu(page, langs, lang) + s[end:]

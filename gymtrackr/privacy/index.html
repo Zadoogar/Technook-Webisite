@@ -34,7 +34,7 @@
   <header class="wrap doc-hero">
     <span class="badge fu"><i aria-hidden="true"></i>GymTrackr</span>
     <h1><span class="ln"><span>Privacy Policy</span></span></h1>
-    <p class="fu" style="--d:.2s">Last updated: August 2026 &nbsp;&middot;&nbsp; Effective immediately</p>
+    <p class="fu" style="--d:.2s">Last updated: December 2026 &nbsp;&middot;&nbsp; Effective immediately</p>
   </header>
 
   <div class="wrap doc-layout">
@@ -58,11 +58,9 @@
         <p>Everything below lives in a private database inside the app's own storage on your device. No copy is held anywhere else.</p>
         <ul>
           <li><strong>Your workouts.</strong> Exercises, sets, weights, repetitions, rest times, session dates and durations, personal records, routines and programmes.</li>
-          <li><strong>Your body measurements.</strong> Weight, body-fat percentage and lean mass, and anything derived from them such as BMI, BMR and TDEE.</li>
-          <li><strong>Your profile.</strong> A display name you choose, age, height and sex. Sex is used only for body-composition and energy-expenditure formulas.</li>
-          <li><strong>Health Connect readings</strong>, if you grant access. See section 4.</li>
-          <li><strong>Custom exercise photos</strong>, if you take any. See section 5.</li>
-          <li><strong>Your settings.</strong> Units, plate increments, reminder preferences and which dashboard cards you show.</li>
+          <li><strong>Your body measurements.</strong> Weight, body-fat percentage and lean mass, if you log them.</li>
+          <li><strong>Your profile.</strong> A display name you choose, age, height, sex and a goal weight. All of it is optional.</li>
+          <li><strong>Your settings.</strong> Units, plate increments, rest time, theme and which cards you show.</li>
         </ul>
         <p>GymTrackr does not ask for your email address, phone number, postal address, contacts, precise location, or any advertising identifier. There is no sign-in of any kind.</p>
       </div>
@@ -73,11 +71,10 @@
         <div class="tbl-wrap"><table class="perm">
           <thead><tr><th>Permission</th><th>Why it is there</th></tr></thead>
           <tbody>
-            <tr><td class="p">ACTIVITY_RECOGNITION</td><td>Required by Android before any app may read step and activity data.</td></tr>
-            <tr><td class="p">CAMERA</td><td>Only to photograph a custom exercise you create. Never opened otherwise.</td></tr>
-            <tr><td class="p">POST_NOTIFICATIONS</td><td>Rest timers and reminders. All generated on the device.</td></tr>
+            <tr><td class="p">POST_NOTIFICATIONS</td><td>Rest timers and a weekly summary. All generated on the device.</td></tr>
+            <tr><td class="p">SCHEDULE_EXACT_ALARM</td><td>So the rest alert arrives when rest ends and not minutes later. Off until you allow it.</td></tr>
             <tr><td class="p">VIBRATE</td><td>Haptic feedback when a set is logged and when a rest timer ends.</td></tr>
-            <tr><td class="p">WAKE_LOCK<br/>FOREGROUND_SERVICE<br/>RECEIVE_BOOT_COMPLETED</td><td>Added by Android's WorkManager library so a scheduled reminder survives a reboot.</td></tr>
+            <tr><td class="p">WAKE_LOCK<br/>FOREGROUND_SERVICE<br/>RECEIVE_BOOT_COMPLETED</td><td>Added by Android's WorkManager library so the weekly summary survives a reboot.</td></tr>
             <tr><td class="p">ACCESS_NETWORK_STATE</td><td>Declared by a bundled Google library. It reports whether a connection exists. Without <code>INTERNET</code> the app cannot use one.</td></tr>
           </tbody>
         </table></div>
@@ -86,79 +83,70 @@
 
       <div class="pp-section">
         <h2>4. Health Connect</h2>
-        <p>GymTrackr can read health data from Health Connect, Android's on-device health store, so your lifting and your recovery sit on one screen. <strong>Nothing is granted unless you grant it</strong>, each permission is requested separately, and the app works without any of them.</p>
-        <p>Everything read is stored on your phone alongside your workouts and is used only to draw the screens described below. It is never used for advertising or profiling, never sold, and &mdash; because the app has no network access &mdash; never transmitted anywhere.</p>
+        <p>GymTrackr can read health data from Health Connect, Android's on-device health store, so your lifting and your recovery sit on one screen. <strong>Nothing is granted unless you grant it</strong>, you choose each data type separately, and the app works without any of them.</p>
+        <p>Readings are fetched when you open the Health tab, shown there, and not saved by GymTrackr. They are never used for advertising or profiling, never sold, and &mdash; because the app has no network access &mdash; never transmitted anywhere.</p>
         <div class="tbl-wrap"><table class="perm">
           <thead><tr><th>Data</th><th>What it is used for, in the app</th></tr></thead>
           <tbody>
-            <tr><td class="p">READ_STEPS</td><td>Steps card and steps trend chart on the Health screen.</td></tr>
-            <tr><td class="p">READ_HEART_RATE</td><td>Heart-rate card and trend, as a recovery signal beside your training.</td></tr>
-            <tr><td class="p">READ_TOTAL_CALORIES_BURNED</td><td>Calories-burned card and trend, and comparison against your estimated TDEE.</td></tr>
-            <tr><td class="p">READ_SLEEP</td><td>Sleep duration card and trend, shown next to training volume.</td></tr>
-            <tr><td class="p">READ_DISTANCE</td><td>Distance card on the Health screen.</td></tr>
-            <tr><td class="p">READ_OXYGEN_SATURATION</td><td>Blood-oxygen card on the Health screen.</td></tr>
-            <tr><td class="p">READ_WEIGHT</td><td>Weight history and chart, so readings from a smart scale appear without retyping. Feeds BMI, BMR and TDEE.</td></tr>
-            <tr><td class="p">READ_BODY_FAT</td><td>Body-fat percentage on the Body Composition screen and its trend.</td></tr>
-            <tr><td class="p">READ_LEAN_BODY_MASS</td><td>Lean-mass figure on the Body Composition screen and its trend.</td></tr>
-            <tr><td class="p">WRITE_WEIGHT</td><td>The only thing written back. A weight you log in GymTrackr is saved to Health Connect so your other health apps stay in step. Nothing else is ever written.</td></tr>
+            <tr><td class="p">READ_STEPS</td><td>Steps today and a steps chart on the Health tab.</td></tr>
+            <tr><td class="p">READ_HEART_RATE</td><td>Average heart rate today, as a recovery signal beside your training.</td></tr>
+            <tr><td class="p">READ_TOTAL_CALORIES_BURNED</td><td>Calories burned today.</td></tr>
+            <tr><td class="p">READ_SLEEP</td><td>Last night's sleep duration and stages.</td></tr>
+            <tr><td class="p">READ_DISTANCE</td><td>Distance covered today.</td></tr>
+            <tr><td class="p">READ_OXYGEN_SATURATION</td><td>Average blood oxygen today.</td></tr>
           </tbody>
         </table></div>
-        <p style="margin-top:16px;">You can withdraw any of these at any time in Health Connect, or from inside GymTrackr. Withdrawing stops all further reading immediately. Readings already imported remain in your local database until you delete them, and "Delete all data" in Settings removes them along with everything else.</p>
-        <p>GymTrackr does not read any Health Connect data type not listed above, and never writes anything other than body weight.</p>
+        <p style="margin-top:16px;">You can withdraw any of these at any time in Health Connect. Withdrawing stops all further reading immediately, and there are no saved readings to clean up.</p>
+        <p>GymTrackr does not read any Health Connect data type not listed above, and never writes anything to Health Connect.</p>
       </div>
 
       <div class="pp-section">
-        <h2>5. Camera and photos</h2>
-        <p>The camera is used in exactly one place: creating a custom exercise, where you may photograph it. The image is saved in the app's private storage on your phone. It is not uploaded, not added to your gallery, and not readable by other apps. Deleting the exercise deletes the photo.</p>
+        <h2>5. Notifications</h2>
+        <p>Rest timers and the weekly summary are scheduled and generated entirely on your phone. There is no push service, no notification content leaves the device, and none of it could leave &mdash; see section 3.</p>
       </div>
 
       <div class="pp-section">
-        <h2>6. Notifications</h2>
-        <p>Rest timers and training reminders are scheduled and generated entirely on your phone. There is no push service, no notification content leaves the device, and none of it could leave &mdash; see section 3.</p>
-      </div>
-
-      <div class="pp-section">
-        <h2>7. Backups, and the one way data leaves</h2>
-        <p>Because nothing is stored on a server, <strong>a backup file is your only copy</strong>. Settings offers an export that writes your whole database to a file you choose.</p>
+        <h2>6. Backups, and the one way data leaves</h2>
+        <p>Because nothing is stored on a server, <strong>a backup file is your only copy</strong>. "Back up now" in Settings writes your workouts, routines, plan and measurements to a file, in a place you choose.</p>
         <ul>
           <li>Where that file goes afterwards is outside GymTrackr's control. If you save it to a cloud drive, that provider's terms then apply to it.</li>
-          <li>Android's own backup service may include app data if you have device backup switched on. That is a Google feature governed by Google's terms, and you can exclude the app in your device settings.</li>
+          <li>GymTrackr opts out of Android's cloud backup, so your data is not copied to a Google account. A direct phone-to-phone transfer, when you set up a new phone, can still carry it across.</li>
           <li><strong>Uninstalling deletes everything.</strong> Without a backup file it cannot be recovered, by you or by us.</li>
         </ul>
       </div>
 
       <div class="pp-section">
-        <h2>8. Who else processes it</h2>
+        <h2>7. Who else processes it</h2>
         <p><strong>Nobody.</strong> There are no processors, because there is nowhere for the data to be processed. GymTrackr contains no advertising SDK, no analytics SDK and no crash-reporting SDK. Nothing about how you use the app is reported anywhere, including to Technook.</p>
       </div>
 
       <div class="pp-section">
-        <h2>9. How long it is kept, and deleting it</h2>
+        <h2>8. How long it is kept, and deleting it</h2>
         <p>Your data stays until you remove it. Two ways:</p>
         <ul>
           <li><strong>Delete all data</strong> in Settings clears the database immediately and permanently.</li>
-          <li><strong>Uninstalling the app</strong> removes the database, custom exercise photos and settings with it.</li>
+          <li><strong>Uninstalling the app</strong> removes the database and settings with it.</li>
         </ul>
         <p>Neither can be undone, and neither requires contacting us &mdash; there is no account to close.</p>
       </div>
 
       <div class="pp-section">
-        <h2>10. Your rights</h2>
+        <h2>9. Your rights</h2>
         <p>You can access and export everything from Settings, correct anything by editing it, and erase all of it with one action. Because the data never leaves your device, there is nothing held elsewhere for us to disclose, correct or delete on your behalf. If you have a question, write to <strong>devtools@theforgelabs.io</strong>.</p>
       </div>
 
       <div class="pp-section">
-        <h2>11. Health disclaimer</h2>
-        <p>GymTrackr is a training log. Figures such as BMI, BMR, TDEE, estimated one-rep max and body-fat ranges are arithmetic on numbers you or your devices supplied. They are not medical advice, not a diagnosis, and not a substitute for a doctor.</p>
+        <h2>10. Health disclaimer</h2>
+        <p>GymTrackr is a training log. Figures such as estimated one-rep max and suggested weights are arithmetic on numbers you or your devices supplied. They are not medical advice, not a diagnosis, and not a substitute for a doctor.</p>
       </div>
 
       <div class="pp-section">
-        <h2>12. Children</h2>
+        <h2>11. Children</h2>
         <p>GymTrackr is not directed at children and is not intended for anyone under 16.</p>
       </div>
 
       <div class="pp-section">
-        <h2>13. Changes</h2>
+        <h2>12. Changes</h2>
         <p>If a future version adds anything that sends data off your device, this policy will be updated and the app will tell you before it takes effect. It would also require adding the internet permission, which is visible on the Play listing before you update.</p>
       </div>
     </main>
